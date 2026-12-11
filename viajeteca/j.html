@@ -10,7 +10,7 @@
 <meta property="og:description" content="Ábrela en tu móvil con Viajeteca.">
 <meta property="og:image" content="https://eduardomq.github.io/viajeteca/logo.png">
 <!--
-  La invitación de Viajeteca: /viajeteca/j#<grupo>.<token> (GitHub Pages sirve este j.html).
+  La invitación de Viajeteca: /viajeteca/j#<código> o /viajeteca/j#<grupo>.<token> (GitHub Pages sirve este j.html).
   Lo de detrás de # no llega a ningún servidor.
 
   Con Viajeteca instalada y el dominio verificado (/.well-known/assetlinks.json), Android
@@ -96,7 +96,8 @@
 <script>
   // Tiene que coincidir con el applicationId de la app y con leeEnlace (sync/Mapa.kt).
   var PACKAGE = "io.github.eduardomq.viajeteca";
-  var match = location.hash.match(/^#([A-Za-z0-9_]{10,48})\.([A-Za-z0-9_-]{16,64})$/);
+  // El grupo y el token, o el código corto de 8 (2026-12-11).
+  var match = location.hash.match(/^#([A-Za-z0-9_]{10,48}\.[A-Za-z0-9_-]{16,64}|[2-9A-HJ-NP-Za-hj-np-z]{8})$/);
   if (match) {
     document.getElementById("missing").classList.add("hidden");
     document.getElementById("invite").classList.remove("hidden");
