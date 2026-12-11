@@ -19,7 +19,8 @@
   dominio: para eso está "Abrir en Viajeteca".
 
   Sin la app, se copia la invitación: al abrir Viajeteca por primera vez, la ve en el
-  portapapeles y ofrece entrar en el grupo (ui/Portapapeles.kt).
+  portapapeles y ofrece entrar en el grupo (ui/Portapapeles.kt). La APK no se publica
+  (decisión de 2026-12-11): se la pasa quien invita.
 -->
 <style>
   :root {
@@ -71,7 +72,6 @@
     border-radius: 999px;
     margin: 20px 0 8px;
   }
-  .link { color: var(--accent); font-weight: 600; text-decoration: none; }
   .hidden { display: none; }
 </style>
 </head>
@@ -81,9 +81,9 @@
 
     <div id="invite" class="hidden">
       <h1>Te han invitado a un grupo de Viajeteca</h1>
-      <a id="install" class="button" href="/viajeteca/Viajeteca.apk">Instala Viajeteca</a>
-      <p id="copied" class="hidden">Invitación copiada: al abrir la app, entras en el grupo.</p>
-      <p><a id="open" class="link" href="#">Ya la tengo: abrir en Viajeteca</a></p>
+      <a id="open" class="button" href="#">Abrir en Viajeteca</a>
+      <p>¿Aún no tienes la app? Pídesela a quien te ha invitado: al abrirla, entras en el grupo.</p>
+      <p id="copied" class="hidden">Invitación copiada.</p>
       <p>Viajeteca es una app Android de uso personal. No está en ninguna tienda.</p>
     </div>
 
@@ -110,7 +110,7 @@
       "#Intent;scheme=https;package=" + PACKAGE +
       ";S.browser_fallback_url=" + encodeURIComponent(invite) + ";end";
 
-    // Se copia al cargar y otra vez al tocar "Instala": hay navegadores que solo dejan copiar tras un toque.
+    // Se copia al cargar y otra vez al tocar "Abrir": hay navegadores que solo dejan copiar tras un toque.
     var copy = function () {
       if (!navigator.clipboard) return;
       navigator.clipboard.writeText(invite)
@@ -118,7 +118,7 @@
         .catch(function () {});
     };
     copy();
-    document.getElementById("install").addEventListener("click", copy);
+    document.getElementById("open").addEventListener("click", copy);
   }
 </script>
 </body>
