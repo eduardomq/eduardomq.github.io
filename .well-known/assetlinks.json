@@ -1,0 +1,32 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.eduardomq.amiiteca",
+      "sha256_cert_fingerprints": [
+        "86:94:65:07:D3:0D:2C:D0:92:8D:B5:74:BD:EE:48:5C:A5:E6:EA:11:80:14:B4:7B:59:86:BA:38:12:56:47:E7"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.edu.amiiteca",
+      "sha256_cert_fingerprints": [
+        "45:85:86:75:57:8E:8A:92:28:7E:DD:33:B6:B4:84:AA:C4:F3:48:99:8E:E0:BE:C8:37:FD:05:08:F2:A5:C7:D8"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.eduardomq.viajeteca",
+      "sha256_cert_fingerprints": [
+        "EC:A1:17:EE:BE:E1:A8:1B:2E:9C:B3:73:36:92:08:8F:E4:1C:20:6B:B8:C6:F7:58:99:39:FE:E1:95:10:4D:F5"
+      ]
+    }
+  }
+]

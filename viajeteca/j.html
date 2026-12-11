@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitación a Viajeteca</title>
+<link rel="icon" type="image/png" href="/viajeteca/logo.png">
+<link rel="apple-touch-icon" href="/viajeteca/logo.png">
+<meta property="og:title" content="Invitación a un grupo de Viajeteca">
+<meta property="og:description" content="Ábrela en tu móvil con Viajeteca.">
+<meta property="og:image" content="https://eduardomq.github.io/viajeteca/logo.png">
+<!--
+  La invitación de Viajeteca: /viajeteca/j#<grupo>.<token> (GitHub Pages sirve este j.html).
+  Lo de detrás de # no llega a ningún servidor.
+
+  Con Viajeteca instalada y el dominio verificado (/.well-known/assetlinks.json), Android
+  abre la app directamente y esta página no llega a cargarse. Se ve cuando no está
+  instalada, en un ordenador o dentro del navegador, que no suelta un enlace de su mismo
+  dominio: para eso está "Abrir en Viajeteca".
+
+  Sin la app, se copia la invitación: al abrir Viajeteca por primera vez, la ve en el
+  portapapeles y ofrece entrar en el grupo (ui/Portapapeles.kt).
+-->
+<style>
+  :root {
+    --bg: #111318; --card: #1d2026; --text: #e6e8ee; --muted: #a0a4ad;
+    --accent: #ff7a2e; --accent-text: #ffffff;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f7f8fc; --card: #ffffff; --text: #1a1c21; --muted: #5d616a; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px 16px;
+    text-align: center;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 36px 24px 28px;
+    width: 100%;
+    max-width: 380px;
+    border-top: 4px solid var(--accent);
+  }
+  .logo {
+    width: 96px;
+    height: 96px;
+    border-radius: 24px;
+    display: block;
+    margin: 0 auto 16px;
+    box-shadow: 0 8px 24px rgba(255, 122, 46, 0.25);
+  }
+  h1 { font-size: 1.4rem; margin: 0 0 12px; }
+  p { color: var(--muted); line-height: 1.55; margin: 10px 0; }
+  .button {
+    display: block;
+    box-shadow: 0 6px 18px rgba(255, 122, 46, 0.25);
+    background: var(--accent);
+    color: var(--accent-text);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 14px;
+    border-radius: 999px;
+    margin: 20px 0 8px;
+  }
+  .link { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="/viajeteca/logo.png" alt="Viajeteca">
+
+    <div id="invite" class="hidden">
+      <h1>Te han invitado a un grupo de Viajeteca</h1>
+      <a id="install" class="button" href="/viajeteca/Viajeteca.apk">Instala Viajeteca</a>
+      <p id="copied" class="hidden">Invitación copiada: al abrir la app, entras en el grupo.</p>
+      <p><a id="open" class="link" href="#">Ya la tengo: abrir en Viajeteca</a></p>
+      <p>Viajeteca es una app Android de uso personal. No está en ninguna tienda.</p>
+    </div>
+
+    <div id="missing">
+      <h1>Invitación incompleta</h1>
+      <p>Al enlace le falta un trozo. Pide que te lo vuelvan a mandar.</p>
+    </div>
+  </div>
+
+<script>
+  // Tiene que coincidir con el applicationId de la app y con leeEnlace (sync/Mapa.kt).
+  var PACKAGE = "io.github.eduardomq.viajeteca";
+  var match = location.hash.match(/^#([A-Za-z0-9_]{10,48})\.([A-Za-z0-9_-]{16,64})$/);
+  if (match) {
+    document.getElementById("missing").classList.add("hidden");
+    document.getElementById("invite").classList.remove("hidden");
+    var invite = "https://eduardomq.github.io/viajeteca/j" + location.hash;
+
+    // Un intent:// porque el navegador no pasa a la app un enlace de su propio dominio.
+    // Si la app no está, se queda aquí en vez de ir a una tienda donde no está.
+    document.getElementById("open").href =
+      "intent://eduardomq.github.io/viajeteca/j" + location.hash +
+      "#Intent;scheme=https;package=" + PACKAGE +
+      ";S.browser_fallback_url=" + encodeURIComponent(invite) + ";end";
+
+    // Se copia al cargar y otra vez al tocar "Instala": hay navegadores que solo dejan copiar tras un toque.
+    var copy = function () {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(invite)
+        .then(function () { document.getElementById("copied").classList.remove("hidden"); })
+        .catch(function () {});
+    };
+    copy();
+    document.getElementById("install").addEventListener("click", copy);
+  }
+</script>
+</body>
+</html>
