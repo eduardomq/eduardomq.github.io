@@ -21,20 +21,15 @@
   enlace de su mismo dominio: para eso está el botón "Abrir en FiguMécum".
 -->
 <style>
+  /* Como la portada de FiguMécum: fondo claro con su patrón y tarjeta blanca (2026-12-17). */
   :root {
-    --bg: #111318; --card: #1d2026; --text: #e6e8ee; --muted: #a0a4ad;
+    --bg: #fbf8f8; --card: #ffffff; --text: #1a2b38; --muted: #55636e;
     --accent: #e60012; --accent-text: #ffffff;
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f7f8fc; --card: #ffffff; --text: #1a1c21; --muted: #5d616a;
-      --accent: #e60012; --accent-text: #ffffff;
-    }
   }
   * { box-sizing: border-box; }
   body {
     font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
+    background: var(--bg) url(/figumecum/patron.svg) repeat;
     color: var(--text);
     display: flex;
     align-items: center;
@@ -50,7 +45,7 @@
     padding: 20px 24px 28px;
     width: 100%;
     max-width: 380px;
-    border-top: 4px solid var(--accent);
+    box-shadow: 0 12px 32px rgba(60, 20, 20, 0.12);
   }
   .brand {
     display: flex;
@@ -76,7 +71,7 @@
     display: block;
     margin: 0 auto 12px;
   }
-  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; color: var(--accent); }
   .series { color: var(--muted); margin: 0 0 20px; }
   p { color: var(--muted); line-height: 1.5; margin: 12px 0; }
   .button {
