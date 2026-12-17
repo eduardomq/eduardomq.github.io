@@ -13,7 +13,7 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "io.github.eduardomq.viajeteca",
+      "package_name": "io.github.eduardomq.viajemecum",
       "sha256_cert_fingerprints": [
         "EC:A1:17:EE:BE:E1:A8:1B:2E:9C:B3:73:36:92:08:8F:E4:1C:20:6B:B8:C6:F7:58:99:39:FE:E1:95:10:4D:F5"
       ]
