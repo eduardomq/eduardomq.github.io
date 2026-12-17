@@ -2,7 +2,7 @@
 
 Web de dos apps Android de uso personal:
 
-- [Amiiteca](https://eduardomq.github.io/amiiteca/)
-- [Viajeteca](https://eduardomq.github.io/viajeteca/)
+- [FiguMécum](https://eduardomq.github.io/figumecum/)
+- [ViajeMécum](https://eduardomq.github.io/viajemecum/)
 
 No están en ninguna tienda.

@@ -3,19 +3,9 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "io.github.eduardomq.amiiteca",
+      "package_name": "io.github.eduardomq.figumecum",
       "sha256_cert_fingerprints": [
         "86:94:65:07:D3:0D:2C:D0:92:8D:B5:74:BD:EE:48:5C:A5:E6:EA:11:80:14:B4:7B:59:86:BA:38:12:56:47:E7"
-      ]
-    }
-  },
-  {
-    "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "com.edu.amiiteca",
-      "sha256_cert_fingerprints": [
-        "45:85:86:75:57:8E:8A:92:28:7E:DD:33:B6:B4:84:AA:C4:F3:48:99:8E:E0:BE:C8:37:FD:05:08:F2:A5:C7:D8"
       ]
     }
   },

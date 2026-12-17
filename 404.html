@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amiiteca</title>
+<title>FiguMécum</title>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/amiiteca/logo.png">
-<meta property="og:title" content="Un amiibo en Amiiteca">
-<meta property="og:description" content="Ábrelo en tu móvil con Amiiteca.">
-<meta property="og:image" content="https://eduardomq.github.io/amiiteca/logo.png">
+<link rel="apple-touch-icon" href="/figumecum/logo.png">
+<meta property="og:title" content="Un amiibo en FiguMécum">
+<meta property="og:description" content="Ábrelo en tu móvil con FiguMécum.">
+<meta property="og:image" content="https://eduardomq.github.io/figumecum/logo.png">
 <!--
   GitHub Pages no tiene rutas dinámicas: no puede haber una página por amiibo. Este
   fichero es el que sirve para CUALQUIER ruta que no exista, así que hace de página de
-  /amiiteca/a/<headTail>: lee el identificador de la dirección y busca el amiibo en el mismo
+  /figumecum/a/<headTail>: lee el identificador de la dirección y busca el amiibo en el mismo
   catálogo que usa la app.
 
-  Con Amiiteca instalada y el dominio verificado, Android abre la app directamente y
+  Con FiguMécum instalada y el dominio verificado, Android abre la app directamente y
   esta página no llega a cargarse. Se ve cuando no está instalada, cuando el enlace se
   abre en un ordenador, o cuando se abre desde dentro del navegador, que no suelta un
-  enlace de su mismo dominio: para eso está el botón "Abrir en Amiiteca".
+  enlace de su mismo dominio: para eso está el botón "Abrir en FiguMécum".
 -->
 <style>
   :root {
@@ -95,13 +95,13 @@
 </head>
 <body>
   <div class="card">
-    <a class="brand" href="/amiiteca/"><img src="/amiiteca/logo.png" alt="">Amiiteca</a>
+    <a class="brand" href="/figumecum/"><img src="/figumecum/logo.png" alt="">FiguMécum</a>
     <div id="amiibo" class="hidden">
       <img id="image" alt="">
       <h1 id="name">Un amiibo</h1>
       <p id="series" class="series"></p>
-      <a id="open" class="button" href="#">Abrir en Amiiteca</a>
-      <p>Amiiteca es una app Android de uso personal. No está en ninguna tienda.</p>
+      <a id="open" class="button" href="#">Abrir en FiguMécum</a>
+      <p>FiguMécum es una app Android de uso personal. No está en ninguna tienda.</p>
     </div>
 
     <div id="missing">
@@ -112,10 +112,10 @@
 
 <script>
   // Tiene que coincidir con el applicationId de la app (app/build.gradle.kts).
-  var PACKAGE = "io.github.eduardomq.amiiteca";
+  var PACKAGE = "io.github.eduardomq.figumecum";
   var CATALOG = "https://raw.githubusercontent.com/8bitDream/AmiiboAPI/master";
 
-  var match = location.pathname.match(/^\/amiiteca\/a\/([0-9a-fA-F]{16})\/?$/);
+  var match = location.pathname.match(/^\/figumecum\/a\/([0-9a-fA-F]{16})\/?$/);
   if (match) {
     var headTail = match[1].toLowerCase();
     var head = headTail.slice(0, 8), tail = headTail.slice(8);
@@ -126,9 +126,9 @@
     // Un intent:// porque el navegador no pasa a la app un enlace de su propio dominio.
     // Si la app no está, vuelve a la portada en vez de ir a una tienda donde no está.
     document.getElementById("open").href =
-      "intent://eduardomq.github.io/amiiteca/a/" + headTail +
+      "intent://eduardomq.github.io/figumecum/a/" + headTail +
       "#Intent;scheme=https;package=" + PACKAGE +
-      ";S.browser_fallback_url=" + encodeURIComponent("https://eduardomq.github.io/amiiteca/") +
+      ";S.browser_fallback_url=" + encodeURIComponent("https://eduardomq.github.io/figumecum/") +
       ";end";
 
     var image = document.getElementById("image");
@@ -143,7 +143,7 @@
         if (!entry) return;
         document.getElementById("name").textContent = entry.name;
         image.alt = entry.name;
-        document.title = entry.name + " · Amiiteca";
+        document.title = entry.name + " · FiguMécum";
         var series = db.game_series && db.game_series["0x" + head.slice(0, 3)];
         if (series) document.getElementById("series").textContent = series;
       })

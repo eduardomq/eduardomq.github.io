@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Invitación a Viajeteca</title>
-<link rel="icon" type="image/png" href="/viajeteca/logo.png">
-<link rel="apple-touch-icon" href="/viajeteca/logo.png">
-<meta property="og:title" content="Invitación a un grupo de Viajeteca">
-<meta property="og:description" content="Ábrela en tu móvil con Viajeteca.">
-<meta property="og:image" content="https://eduardomq.github.io/viajeteca/logo.png">
+<title>Invitación a ViajeMécum</title>
+<link rel="icon" type="image/png" href="/viajemecum/logo.png">
+<link rel="apple-touch-icon" href="/viajemecum/logo.png">
+<meta property="og:title" content="Invitación a un grupo de ViajeMécum">
+<meta property="og:description" content="Ábrela en tu móvil con ViajeMécum.">
+<meta property="og:image" content="https://eduardomq.github.io/viajemecum/logo.png">
 <!--
-  La invitación de Viajeteca: /viajeteca/j#<código> o /viajeteca/j#<grupo>.<token> (GitHub Pages sirve este j.html).
+  La invitación de ViajeMécum: /viajemecum/j#<código> o /viajemecum/j#<grupo>.<token> (GitHub Pages sirve este j.html).
   Lo de detrás de # no llega a ningún servidor.
 
-  Con Viajeteca instalada y el dominio verificado (/.well-known/assetlinks.json), Android
+  Con ViajeMécum instalada y el dominio verificado (/.well-known/assetlinks.json), Android
   abre la app directamente y esta página no llega a cargarse. Se ve cuando no está
   instalada, en un ordenador o dentro del navegador, que no suelta un enlace de su mismo
-  dominio: para eso está "Abrir en Viajeteca".
+  dominio: para eso está "Abrir en ViajeMécum".
 
-  Sin la app, se copia la invitación: al abrir Viajeteca por primera vez, la ve en el
+  Sin la app, se copia la invitación: al abrir ViajeMécum por primera vez, la ve en el
   portapapeles y ofrece entrar en el grupo (ui/Portapapeles.kt). La APK no se publica
   (decisión de 2026-12-11): se la pasa quien invita.
 -->
@@ -77,14 +77,14 @@
 </head>
 <body>
   <div class="card">
-    <img class="logo" src="/viajeteca/logo.png" alt="Viajeteca">
+    <img class="logo" src="/viajemecum/logo.png" alt="ViajeMécum">
 
     <div id="invite" class="hidden">
-      <h1>Te han invitado a un grupo de Viajeteca</h1>
-      <a id="open" class="button" href="#">Abrir en Viajeteca</a>
+      <h1>Te han invitado a un grupo de ViajeMécum</h1>
+      <a id="open" class="button" href="#">Abrir en ViajeMécum</a>
       <p>¿Aún no tienes la app? Pídesela a quien te ha invitado: al abrirla, entras en el grupo.</p>
       <p id="copied" class="hidden">Invitación copiada.</p>
-      <p>Viajeteca es una app Android de uso personal. No está en ninguna tienda.</p>
+      <p>ViajeMécum es una app Android de uso personal. No está en ninguna tienda.</p>
     </div>
 
     <div id="missing">
@@ -101,12 +101,12 @@
   if (match) {
     document.getElementById("missing").classList.add("hidden");
     document.getElementById("invite").classList.remove("hidden");
-    var invite = "https://eduardomq.github.io/viajeteca/j" + location.hash;
+    var invite = "https://eduardomq.github.io/viajemecum/j" + location.hash;
 
     // Un intent:// porque el navegador no pasa a la app un enlace de su propio dominio.
     // Si la app no está, se queda aquí en vez de ir a una tienda donde no está.
     document.getElementById("open").href =
-      "intent://eduardomq.github.io/viajeteca/j" + location.hash +
+      "intent://eduardomq.github.io/viajemecum/j" + location.hash +
       "#Intent;scheme=https;package=" + PACKAGE +
       ";S.browser_fallback_url=" + encodeURIComponent(invite) + ";end";
 
