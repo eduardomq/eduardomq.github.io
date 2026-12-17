@@ -10,15 +10,12 @@
 <meta property="og:description" content="Qué ver, dónde has estado y los gastos del viaje, en el móvil.">
 <meta property="og:image" content="https://eduardomq.github.io/viajemecum/logo.png">
 <style>
-  :root { --bg: #111318; --card: #1d2026; --text: #e6e8ee; --muted: #a0a4ad; --brand: #ff7a2e; }
-  @media (prefers-color-scheme: light) {
-    :root { --bg: #f7f8fc; --card: #ffffff; --text: #1a1c21; --muted: #5d616a; }
-  }
+  /* El paisaje del icono de fondo y sus objetos sueltos, recortados (2026-12-17, variante C de Eduardo). */
   * { box-sizing: border-box; }
   body {
     font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    background: #8fd0ef url(/viajemecum/fondo.svg) center / cover no-repeat fixed;
+    color: #1a2b38;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -27,39 +24,35 @@
     padding: 24px 16px;
     text-align: center;
   }
+  .wrap { max-width: 860px; width: 100%; display: flex; gap: 28px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .obj { width: min(84vw, 400px); display: block; filter: drop-shadow(0 12px 20px rgba(20, 60, 30, 0.25)); }
   .card {
-    background: var(--card);
+    background: #fff;
     border-radius: 24px;
-    padding: 36px 24px 28px;
-    width: 100%;
+    padding: 28px 24px 22px;
     max-width: 380px;
-    border-top: 4px solid var(--brand);
+    width: 100%;
+    box-shadow: 0 12px 32px rgba(10, 60, 90, 0.18);
   }
-  .logo {
-    width: 96px;
-    height: 96px;
-    border-radius: 24px;
-    display: block;
-    margin: 0 auto 16px;
-    box-shadow: 0 8px 24px rgba(255, 122, 46, 0.25);
-  }
-  h1 { font-size: 1.6rem; margin: 0 0 12px; letter-spacing: -0.01em; }
-  p { color: var(--muted); line-height: 1.55; margin: 10px 0; }
+  h1 { font-size: 1.7rem; margin: 0 0 12px; letter-spacing: -0.01em; color: #ff7a2e; }
+  p { color: #55636e; line-height: 1.55; margin: 10px 0; }
 </style>
 </head>
 <body>
-  <div class="card">
-    <img class="logo" src="/viajemecum/logo.png" alt="ViajeMécum">
-    <h1>ViajeMécum</h1>
-    <p>
-      Una app Android para viajar: qué ver en cada sitio, el mapa de dónde has estado
-      y los gastos compartidos del grupo.
-    </p>
-    <p>
-      Es de uso personal y no está publicada en ninguna tienda. Si te han mandado una
-      invitación a un grupo y no se ha abierto, es que no tienes la app instalada en
-      este dispositivo.
-    </p>
+  <div class="wrap">
+    <img class="obj" src="/viajemecum/objetos.svg" alt="ViajeMécum">
+    <div class="card">
+      <h1>ViajeMécum</h1>
+      <p>
+        Una app Android para viajar: qué ver en cada sitio, el mapa de dónde has estado
+        y los gastos compartidos del grupo.
+      </p>
+      <p>
+        Es de uso personal y no está publicada en ninguna tienda. Si te han mandado una
+        invitación a un grupo y no se ha abierto, es que no tienes la app instalada en
+        este dispositivo.
+      </p>
+    </div>
   </div>
 </body>
 </html>
